@@ -1,0 +1,117 @@
+# canteen-ledgr .gitignore
+# started this around v0.3, before that we were just... not ignoring things. great.
+# TODO: ask Renata to double check the DOC audit section, she knows more about what
+# they actually flag during inspections than I do
+
+# === build output ===
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.dylib
+
+# node nonsense
+node_modules/
+.npm
+.yarn/
+yarn-error.log
+package-lock.json
+# ^ yep leaving this out, tired of merge conflicts — see CR-2291
+
+# === secrets / credentials ===
+# POR FAVOR do not commit these. Dmitri did this in February and it was a whole thing
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/local.*
+config/production.*
+vendor_creds/
+
+# stripe stuff — we have two accounts now because of the canteen fund split
+# TODO: rotate these, they've been the same since onboarding #441
+stripe_keys.json
+payment_config.local.json
+
+# DOC-specific — commissary audit exports contain PII, CANNOT be in version control
+# the auditors were very clear about this. very. clear. mehrfach erklärt.
+audit_dumps/
+*.audit.json
+*.audit.csv
+commissary_snapshots/
+inmate_ledger_exports/
+doc_reports/
+weekly_balances_*.csv
+*_SENSITIVE*
+*_DOC_EXPORT*
+
+# === local dev / IDE ===
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# coverage + test artifacts
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+*.lcov
+
+# logs — especially the transaction logs, those pile up fast on facility machines
+logs/
+*.log
+!logs/.gitkeep
+transaction_logs/
+# 不要把这些推上去 (looking at you, the commissary_debug_*.log files from last tuesday)
+
+# === database ===
+*.sqlite
+*.sqlite3
+*.db
+db/local/
+migrations/local/
+# prisma local shadow db
+prisma/.env
+
+# === docker / infra ===
+.docker/
+docker-compose.override.yml
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# vendor API tokens (JPay, Securus, GTL — all of them have different formats, all annoying)
+jpay_credentials*
+securus_config*
+gtl_api*
+keefe_*.json
+# TODO: move these to vault properly, blocked since March 14 JIRA-8827
+
+# misc junk that keeps showing up
+*.orig
+*.bak
+*.tmp
+tmp/
+temp/
+scratch/
+# Lena keeps a "scratch2/" folder for some reason, adding it here
+scratch2/
